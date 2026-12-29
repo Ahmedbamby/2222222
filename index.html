@@ -9,8 +9,444 @@
   <meta property="og:description" content="حل عملي وسهل للعناية بفرنك. تواصل عبر واتساب أو الاتصال المباشر.">
   <meta property="og:type" content="website">
   <title>صيانة وتنظيف الأفران</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwODY0YzciLz4KICA8cmVjdCB4PSIxNiIgeT0iMTAiIHdpZHRoPSIzMiIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyMCIgcj0iMi42IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyMCIgcj0iMi42IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyMCIgcj0iMi42IiBmaWxsPSIjZmZmIi8+CiAgPHJlY3QgeD0iMjEiIHk9IjI5IiB3aWR0aD0iMjIiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+:root {
+  --blue-950: #052849;
+  --blue-900: #073a6d;
+  --blue-700: #0864c7;
+  --blue-600: #0a73dc;
+  --blue-100: #dceeff;
+  --blue-50: #f2f9ff;
+  --green-700: #08783f;
+  --green-600: #0c9f53;
+  --green-500: #16b866;
+  --white: #ffffff;
+  --ink: #092843;
+  --muted: #587087;
+  --line: #d8e7f3;
+  --shadow: 0 20px 60px rgba(7, 58, 109, .12);
+  --radius: 24px;
+  --font: Tahoma, Arial, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--white);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+
+.container {
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 999;
+  top: 12px;
+  right: 12px;
+  padding: 10px 15px;
+  color: var(--white);
+  background: var(--blue-950);
+  border-radius: 10px;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 255, 255, .94);
+  border-bottom: 1px solid rgba(216, 231, 243, .8);
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border-radius: 14px;
+}
+
+.brand-mark svg { width: 34px; height: 34px; }
+.brand strong, .brand small { display: block; }
+.brand strong { color: var(--blue-950); font-size: .98rem; line-height: 1.35; }
+.brand small { color: var(--muted); font-size: .78rem; }
+
+.header-contact {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  color: var(--white);
+  background: var(--green-600);
+  border-radius: 13px;
+  font-weight: 700;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.header-contact:hover { background: var(--green-700); transform: translateY(-2px); }
+.header-contact svg { width: 19px; height: 19px; fill: currentColor; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 54px 0 64px;
+  background: linear-gradient(180deg, #f8fcff 0%, #e9f6ff 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 80px;
+  background: linear-gradient(to bottom right, transparent 49.5%, var(--white) 50%);
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.hero-glow-one { width: 250px; height: 250px; top: -130px; right: -110px; background: rgba(10, 115, 220, .1); }
+.hero-glow-two { width: 200px; height: 200px; bottom: 10%; left: -120px; background: rgba(22, 184, 102, .08); }
+
+.hero-grid { position: relative; z-index: 1; }
+.hero-copy { text-align: center; }
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 12px;
+  color: var(--blue-700);
+  font-size: .88rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, .84);
+  border: 1px solid rgba(8, 100, 199, .14);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(8, 100, 199, .06);
+}
+
+.eyebrow span { width: 8px; height: 8px; background: var(--green-500); border-radius: 50%; box-shadow: 0 0 0 5px rgba(22, 184, 102, .12); }
+
+h1, h2, h3, p { overflow-wrap: break-word; }
+
+h1 {
+  max-width: 720px;
+  margin: 18px auto;
+  color: var(--blue-950);
+  font-size: clamp(2.25rem, 9vw, 4.3rem);
+  line-height: 1.17;
+  letter-spacing: -.035em;
+}
+
+.hero-lead {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 28px auto 0;
+}
+
+.button {
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 13px 28px rgba(4, 94, 49, .14);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.button:hover { transform: translateY(-3px); box-shadow: 0 17px 35px rgba(4, 94, 49, .2); }
+.button:focus-visible, a:focus-visible { outline: 3px solid #f0a500; outline-offset: 3px; }
+.button svg { width: 24px; height: 24px; flex: 0 0 auto; fill: currentColor; }
+.button span { min-width: 0; overflow-wrap: break-word; }
+.button bdi { font-size: .92rem; font-weight: 600; opacity: .88; }
+.button-whatsapp { color: var(--white); background: var(--green-600); }
+.button-whatsapp:hover { background: var(--green-700); }
+
+.button-call {
+  flex-wrap: wrap;
+  color: var(--green-700);
+  background: var(--white);
+  border-color: rgba(12, 159, 83, .28);
+  box-shadow: 0 12px 25px rgba(7, 58, 109, .07);
+}
+
+.button-call:hover { background: #f5fff9; }
+
+.quick-points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  padding: 0;
+  margin: 24px 0 0;
+  color: var(--blue-900);
+  list-style: none;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.quick-points li { display: inline-flex; align-items: center; gap: 6px; }
+.quick-points span { width: 20px; height: 20px; display: grid; place-items: center; color: var(--green-700); background: rgba(22, 184, 102, .12); border-radius: 50%; font-size: .72rem; }
+
+.hero-visual {
+  position: relative;
+  max-width: 520px;
+  margin: 54px auto 18px;
+  padding-inline: 12px;
+}
+
+.visual-card {
+  position: relative;
+  padding: 12px 12px 18px;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .92);
+  border-radius: 34px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.oven-illustration svg { width: 100%; height: auto; }
+
+.visual-caption {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -22px auto 0;
+  padding: 10px 15px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(7, 58, 109, .13);
+}
+
+.caption-icon { width: 30px; height: 30px; display: grid; place-items: center; color: var(--white); background: var(--green-600); border-radius: 50%; font-weight: 900; }
+.visual-caption strong, .visual-caption small { display: block; line-height: 1.35; }
+.visual-caption strong { color: var(--blue-950); font-size: .88rem; }
+.visual-caption small { color: var(--muted); font-size: .75rem; }
+
+.visual-chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--blue-900);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(7, 58, 109, .1);
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.visual-chip span { color: var(--green-600); }
+.chip-top { top: 13%; right: 0; }
+.chip-bottom { bottom: 13%; left: 0; }
+
+.section { padding: 76px 0; }
+.section-heading { max-width: 650px; margin: 0 auto 36px; text-align: center; }
+.section-heading h2, .cta-panel h2 { margin: 0; color: var(--blue-950); font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.25; letter-spacing: -.025em; }
+.section-heading > p:last-child { margin: 13px 0 0; color: var(--muted); }
+
+.service-grid { display: grid; gap: 16px; }
+.service-card {
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(7, 58, 109, .06);
+}
+
+.service-card.featured { background: var(--blue-50); border-color: #bedfff; }
+.service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 18px; color: var(--blue-700); background: var(--blue-100); border-radius: 17px; }
+.service-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 { margin: 0 0 8px; color: var(--blue-950); font-size: 1.22rem; }
+.service-card p { margin: 0; color: var(--muted); }
+
+.steps { background: var(--blue-50); }
+.steps-layout { display: grid; gap: 30px; }
+.align-start { margin: 0; text-align: right; }
+
+.steps-list { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+.steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid rgba(8, 100, 199, .12);
+  border-radius: 18px;
+  box-shadow: 0 9px 22px rgba(7, 58, 109, .05);
+}
+
+.steps-list li > span { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; color: var(--white); background: var(--blue-700); border-radius: 13px; font-weight: 900; }
+.steps-list strong, .steps-list small { display: block; }
+.steps-list strong { color: var(--blue-950); }
+.steps-list small { margin-top: 2px; color: var(--muted); font-size: .87rem; }
+
+.final-cta { padding-top: 64px; }
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 24px;
+  color: var(--white);
+  text-align: center;
+  background: linear-gradient(135deg, var(--blue-900), var(--blue-600));
+  border-radius: 28px;
+  box-shadow: 0 24px 55px rgba(8, 100, 199, .25);
+}
+
+.cta-panel::before, .cta-panel::after { content: ""; position: absolute; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; }
+.cta-panel::before { width: 260px; height: 260px; top: -160px; left: -70px; }
+.cta-panel::after { width: 160px; height: 160px; right: -70px; bottom: -90px; }
+.cta-panel > * { position: relative; z-index: 1; }
+.section-kicker.light { color: #bde2ff; }
+.cta-panel h2 { color: var(--white); }
+.cta-panel p:not(.section-kicker) { margin: 12px 0 0; color: #dceeff; }
+.cta-actions { display: grid; gap: 10px; margin-top: 24px; }
+.light-call { color: var(--white); background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); box-shadow: none; }
+.light-call:hover { background: rgba(255, 255, 255, .18); }
+
+.site-footer { padding: 10px 0 96px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 25px; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+.footer-inner p { margin: 0; }
+.footer-inner a { color: var(--blue-700); font-weight: 800; }
+
+.mobile-contact {
+  position: fixed;
+  z-index: 100;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: 9px;
+  padding: 10px 12px;
+  padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 35px rgba(7, 58, 109, .13);
+  backdrop-filter: blur(12px);
+}
+
+.mobile-contact a { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; color: var(--white); border-radius: 13px; font-weight: 800; }
+.mobile-contact svg { width: 21px; height: 21px; fill: currentColor; }
+.mobile-whatsapp { background: var(--green-600); }
+.mobile-call { background: var(--green-700); }
+
+@media (min-width: 620px) {
+  .cta-actions { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .service-card { padding: 24px 20px; }
+}
+
+@media (min-width: 820px) {
+  .site-header { position: sticky; top: 0; backdrop-filter: blur(12px); }
+  .hero { padding: 78px 0 100px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: 50px; }
+  .hero-copy { text-align: right; }
+  .eyebrow { margin-inline: 0; }
+  h1, .hero-lead, .hero-actions { margin-inline: 0; }
+  .hero-actions { max-width: 610px; }
+  .quick-points { justify-content: flex-start; }
+  .hero-visual { margin: 0; }
+  .section { padding: 94px 0; }
+  .service-grid { gap: 22px; }
+  .service-card { padding: 30px; }
+  .steps-layout { grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+  .cta-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 48px 52px; text-align: right; }
+  .cta-actions { min-width: 350px; margin-top: 0; }
+  .site-footer { padding-bottom: 25px; }
+  .mobile-contact { display: none; }
+}
+
+@media (min-width: 820px) and (max-width: 1099px) {
+  .hero h1 { font-size: clamp(2.75rem, 5.8vw, 4rem); }
+  .hero-grid { gap: 30px; }
+}
+
+@media (min-width: 1100px) {
+  .hero-actions { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+}
+
+@media (max-width: 390px) {
+  .container { width: calc(100% - 24px); }
+  .header-contact span { display: none; }
+  .header-contact { width: 44px; padding: 0; }
+  h1 { font-size: 2.1rem; }
+  .hero { padding-top: 42px; }
+  .button { padding-inline: 15px; font-size: .93rem; }
+  .visual-chip { font-size: .73rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+  </style>
 
   <!-- TikTok Pixel Code Start -->
   <script>
@@ -51,7 +487,7 @@
         </span>
       </a>
 
-      <a class="header-contact contact-link" href="tel:0556608718" data-contact="phone" aria-label="اتصل الآن على 0556608718">
+      <a class="header-contact contact-link" href="tel:+966556608718" data-contact="phone" aria-label="اتصل الآن على 0556608718">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.27.55 3.48.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.55 21 3 13.45 3 4.12a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.22.2 2.38.56 3.48a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
         <span>اتصل الآن</span>
       </a>
@@ -76,7 +512,7 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.47 14.84L2.1 22l5.28-1.39A9.95 9.95 0 1 0 12.04 2Zm5.79 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.1-1.14.14-1.84-.08-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.28-5.05-4.48-.14-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.59.83 2.04.9 2.19.08.14.13.32.03.52-.1.2-.15.32-.3.5-.14.16-.3.37-.43.5-.14.15-.3.3-.13.6.17.3.75 1.24 1.62 2 .11.1 1.56 1.36 3.02 1.9.3.11.53.09.72-.12.2-.22.84-.98 1.07-1.32.22-.34.44-.28.74-.17.3.1 1.9.9 2.23 1.06.32.16.54.24.62.37.07.12.07.72-.17 1.4Z"/></svg>
               <span>اضغط هنا للتواصل عبر واتساب</span>
             </a>
-            <a class="button button-call contact-link" href="tel:0556608718" data-contact="phone">
+            <a class="button button-call contact-link" href="tel:+966556608718" data-contact="phone">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.27.55 3.48.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.55 21 3 13.45 3 4.12a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.22.2 2.38.56 3.48a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
               <span>اتصال مباشر</span>
               <bdi>055 660 8718</bdi>
@@ -203,7 +639,7 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.47 14.84L2.1 22l5.28-1.39A9.95 9.95 0 1 0 12.04 2Zm5.79 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.1-1.14.14-1.84-.08-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.28-5.05-4.48-.14-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.59.83 2.04.9 2.19.08.14.13.32.03.52-.1.2-.15.32-.3.5-.14.16-.3.37-.43.5-.14.15-.3.3-.13.6.17.3.75 1.24 1.62 2 .11.1 1.56 1.36 3.02 1.9.3.11.53.09.72-.12.2-.22.84-.98 1.07-1.32.22-.34.44-.28.74-.17.3.1 1.9.9 2.23 1.06.32.16.54.24.62.37.07.12.07.72-.17 1.4Z"/></svg>
               واتساب
             </a>
-            <a class="button button-call light-call contact-link" href="tel:0556608718" data-contact="phone">
+            <a class="button button-call light-call contact-link" href="tel:+966556608718" data-contact="phone">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.27.55 3.48.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.55 21 3 13.45 3 4.12a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.22.2 2.38.56 3.48a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
               اتصال مباشر
             </a>
@@ -216,7 +652,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>صيانة وتنظيف الأفران</p>
-      <a href="tel:0556608718" class="contact-link" data-contact="phone"><bdi>055 660 8718</bdi></a>
+      <a href="tel:+966556608718" class="contact-link" data-contact="phone"><bdi>055 660 8718</bdi></a>
     </div>
   </footer>
 
@@ -225,12 +661,27 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.04 2a9.84 9.84 0 0 0-8.47 14.84L2.1 22l5.28-1.39A9.95 9.95 0 1 0 12.04 2Zm5.79 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.1-1.14.14-1.84-.08-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.28-5.05-4.48-.14-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.59.83 2.04.9 2.19.08.14.13.32.03.52-.1.2-.15.32-.3.5-.14.16-.3.37-.43.5-.14.15-.3.3-.13.6.17.3.75 1.24 1.62 2 .11.1 1.56 1.36 3.02 1.9.3.11.53.09.72-.12.2-.22.84-.98 1.07-1.32.22-.34.44-.28.74-.17.3.1 1.9.9 2.23 1.06.32.16.54.24.62.37.07.12.07.72-.17 1.4Z"/></svg>
       واتساب
     </a>
-    <a class="mobile-call contact-link" href="tel:0556608718" data-contact="phone">
+    <a class="mobile-call contact-link" href="tel:+966556608718" data-contact="phone">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.27.55 3.48.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.55 21 3 13.45 3 4.12a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.22.2 2.38.56 3.48a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
       اتصال
     </a>
   </nav>
 
-  <script src="script.js" defer></script>
+  <script>
+(() => {
+  'use strict';
+
+  document.querySelectorAll('[data-contact]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.ttq && typeof window.ttq.track === 'function') {
+        window.ttq.track('Contact', {
+          content_name: 'طلب تواصل - صيانة وتنظيف الأفران',
+          contact_method: link.dataset.contact
+        });
+      }
+    });
+  });
+})();
+  </script>
 </body>
 </html>
